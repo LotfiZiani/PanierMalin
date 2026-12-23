@@ -1,0 +1,40 @@
+version: 2.1
+
+jobs:
+  build-ios-ipa:
+    macos:
+      xcode: "16.2.0"
+    steps:
+      - checkout
+      - run:
+          name: Install dependencies & build web bundle
+          command: |
+            npm ci || npm install
+            npm run build
+            npx cap sync ios
+      - run:
+          name: Build unsigned iOS app & package PanierMalin.ipa
+          command: |
+            cd ios/App
+            xcodebuild \
+              -project App.xcodeproj \
+              -scheme App \
+              -configuration Release \
+              -sdk iphoneos \
+              -derivedDataPath build \
+              CODE_SIGNING_ALLOWED=NO \
+              CODE_SIGNING_REQUIRED=NO \
+              CODE_SIGN_IDENTITY="" \
+              clean build
+            mkdir -p Payload
+            cp -R build/Build/Products/Release-iphoneos/App.app Payload/
+            zip -r -q ../../PanierMalin.ipa Payload
+            ls -lh ../../PanierMalin.ipa
+      - store_artifacts:
+          path: PanierMalin.ipa
+          destination: PanierMalin.ipa
+
+workflows:
+  ios-ipa:
+    jobs:
+      - build-ios-ipa

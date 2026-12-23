@@ -2,7 +2,6 @@ workflows:
   ios-unsigned-ipa:
     name: PanierMalin iPhone IPA (Unsigned)
     max_build_duration: 30
-    instance_type: mac_mini_m2
     environment:
       node: 22
       xcode: latest
