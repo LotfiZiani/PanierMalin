@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+  --color-cream-50: #FDFCF9;
+  --color-cream-100: #FAF8F3;
+  --color-cream-200: #F3EFE6;
+  --color-cream-300: #E7E0D2;
+  --color-forest-950: #0F291E;
+  --color-forest-900: #12372A;
+  --color-forest-800: #164C37;
+  --color-fresh-700: #156540;
+  --color-fresh-600: #1B7A4E;
+  --color-fresh-500: #249661;
+  --color-fresh-100: #E5F5EC;
+  --color-fresh-50: #F1FAF5;
+  --color-warm-600: #C86419;
+  --color-warm-500: #E07A28;
+  --color-warm-100: #FEF1E6;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    overscroll-behavior-y: none;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #FAF8F3;
+    color: #17261F;
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+    touch-action: manipulation;
+  }
+
+  h1, h2, .font-display {
+    font-family: var(--font-display);
+  }
+
+  /* Prevent iOS Safari auto-zoom on focused form inputs */
+  @media (max-width: 768px) {
+    input, select, textarea {
+      font-size: 16px !important;
+    }
+  }
+}
+
+/* Smooth subtle scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F3EFE6;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D0C7B7;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #B5AA96;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@layer components {
+  /* Soft glass elevation for cream cards (placed in components layer so utilities like bg-gradient override cleanly) */
+  .card-premium {
+    background: #FFFFFF;
+    border: 1px solid #EAE4D7;
+    border-radius: 1.25rem;
+    box-shadow: 0 2px 12px -4px rgba(18, 55, 42, 0.05), 0 1px 3px rgba(18, 55, 42, 0.03);
+  }
+
+  .card-cream {
+    background: #F5F1E8;
+    border: 1px solid #E7E0D2;
+    border-radius: 1.25rem;
+  }
+}

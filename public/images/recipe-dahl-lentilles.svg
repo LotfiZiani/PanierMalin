@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FBF7EE"/>
+      <stop offset="100%" stop-color="#F2E7D3"/>
+    </linearGradient>
+    <radialGradient id="dahl" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#E87A35"/>
+      <stop offset="100%" stop-color="#C8531D"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg3)"/>
+  <circle cx="400" cy="312" r="210" fill="#E3D6C0" opacity="0.65"/>
+  <circle cx="400" cy="300" r="194" fill="#183D2E"/>
+  <circle cx="400" cy="300" r="176" fill="url(#dahl)"/>
+  <!-- Basmati Rice half moon -->
+  <path d="M400 124 A176 176 0 0 1 560 370 Q470 320 420 260 Q395 210 400 124 Z" fill="#FCFBF7"/>
+  <!-- Coconut cream swirl -->
+  <path d="M300 320 C320 270 390 280 385 335 C380 380 320 390 305 350" fill="none" stroke="#FFF9ED" stroke-width="14" stroke-linecap="round"/>
+  <path d="M335 330 C350 305 375 315 365 340" fill="none" stroke="#FFF9ED" stroke-width="9" stroke-linecap="round"/>
+  <!-- Coriander leaves -->
+  <ellipse cx="355" cy="305" rx="22" ry="12" transform="rotate(-25 355 305)" fill="#1B7A4E"/>
+  <ellipse cx="395" cy="345" rx="20" ry="11" transform="rotate(35 395 345)" fill="#249661"/>
+  <ellipse cx="325" cy="365" rx="18" ry="10" transform="rotate(15 325 365)" fill="#156540"/>
+  <!-- Lime wedge -->
+  <path d="M510 380 A45 45 0 0 1 565 325 L540 375 Z" fill="#5CB85C" stroke="#2D7A36" stroke-width="4"/>
+</svg>

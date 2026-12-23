@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF7F0"/>
+      <stop offset="100%" stop-color="#EFE9DB"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg2)"/>
+  <circle cx="400" cy="312" r="210" fill="#DFD7C6" opacity="0.65"/>
+  <circle cx="400" cy="300" r="196" fill="#FFFFFF" stroke="#E5DEC9" stroke-width="8"/>
+  <circle cx="400" cy="300" r="166" fill="#F7F1DE"/>
+  <!-- Pasta ribbons -->
+  <path d="M270 300 Q340 220 430 270 T520 310" fill="none" stroke="#E8C77B" stroke-width="24" stroke-linecap="round"/>
+  <path d="M290 350 Q380 280 460 350 T510 260" fill="none" stroke="#F0D48C" stroke-width="22" stroke-linecap="round"/>
+  <path d="M300 250 Q400 320 490 250" fill="none" stroke="#DFBA66" stroke-width="20" stroke-linecap="round"/>
+  <path d="M315 380 Q400 330 480 385" fill="none" stroke="#E8C77B" stroke-width="20" stroke-linecap="round"/>
+  <!-- Mushrooms -->
+  <g fill="#B69F87" stroke="#8C745D" stroke-width="3">
+    <path d="M330 270 C330 245 370 245 370 270 L358 270 L358 286 L342 286 L342 270 Z"/>
+    <path d="M435 280 C435 255 475 255 475 280 L463 280 L463 296 L447 296 L447 280 Z"/>
+    <path d="M375 345 C375 322 412 322 412 345 L401 345 L401 360 L386 360 L386 345 Z"/>
+  </g>
+  <!-- Spinach leaves -->
+  <ellipse cx="320" cy="325" rx="26" ry="15" transform="rotate(-30 320 325)" fill="#1B7A4E"/>
+  <ellipse cx="460" cy="340" rx="28" ry="16" transform="rotate(24 460 340)" fill="#1F8A57"/>
+  <ellipse cx="405" cy="240" rx="24" ry="14" transform="rotate(12 405 240)" fill="#156540"/>
+  <!-- Black pepper flecks -->
+  <circle cx="385" cy="295" r="3" fill="#2A241E"/>
+  <circle cx="425" cy="315" r="2.5" fill="#2A241E"/>
+  <circle cx="360" cy="315" r="2.5" fill="#2A241E"/>
+  <circle cx="445" cy="255" r="3" fill="#2A241E"/>
+</svg>

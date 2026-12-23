@@ -1,0 +1,35 @@
+name: Weekly French Catalogues & Promotions Rotation
+
+on:
+  schedule:
+    # Runs automatically every Monday at 05:00 CET (04:00 UTC)
+    - cron: '0 4 * * 1'
+  workflow_dispatch:
+
+jobs:
+  rotate-weekly-promos:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Purge old catalogues & generate new week promotions (FR)
+        env:
+          PROMO_COUNTRY: FR
+          PROMO_FEED_URL: ${{ secrets.PROMO_FEED_URL }}
+        run: node scripts/weekly-catalog-sync.mjs FR
+
+      - name: Commit updated weekly catalogue JSON
+        run: |
+          git config user.name "PanierMalin Weekly Bot"
+          git config user.email "bot@paniermalin.fr"
+          git add public/data/weekly-catalogs-*.json catalogs/
+          git diff --cached --quiet || git commit -m "chore(promos): rotate weekly FR catalogues & promotions"
+          git push

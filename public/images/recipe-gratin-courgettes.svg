@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF6ED"/>
+      <stop offset="100%" stop-color="#EFE7D5"/>
+    </linearGradient>
+    <linearGradient id="crust" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F6D17A"/>
+      <stop offset="100%" stop-color="#D99432"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg4)"/>
+  <!-- Ceramic baking dish -->
+  <rect x="165" y="160" width="470" height="295" rx="68" fill="#DFD5C0" opacity="0.65"/>
+  <rect x="160" y="150" width="470" height="295" rx="68" fill="#FFFFFF" stroke="#E2D9C6" stroke-width="10"/>
+  <rect x="190" y="178" width="410" height="239" rx="46" fill="url(#crust)"/>
+  <!-- Layered courgette & potato slices -->
+  <g opacity="0.9">
+    <circle cx="275" cy="245" r="36" fill="#3B8C54" stroke="#F4DF9B" stroke-width="5"/>
+    <circle cx="345" cy="245" r="36" fill="#F2CE74" stroke="#D18824" stroke-width="4"/>
+    <circle cx="415" cy="245" r="36" fill="#3B8C54" stroke="#F4DF9B" stroke-width="5"/>
+    <circle cx="485" cy="245" r="36" fill="#F2CE74" stroke="#D18824" stroke-width="4"/>
+    <circle cx="535" cy="245" r="32" fill="#3B8C54" stroke="#F4DF9B" stroke-width="5"/>
+
+    <circle cx="275" cy="345" r="36" fill="#F2CE74" stroke="#D18824" stroke-width="4"/>
+    <circle cx="345" cy="345" r="36" fill="#3B8C54" stroke="#F4DF9B" stroke-width="5"/>
+    <circle cx="415" cy="345" r="36" fill="#F2CE74" stroke="#D18824" stroke-width="4"/>
+    <circle cx="485" cy="345" r="36" fill="#3B8C54" stroke="#F4DF9B" stroke-width="5"/>
+    <circle cx="535" cy="345" r="32" fill="#F2CE74" stroke="#D18824" stroke-width="4"/>
+  </g>
+  <!-- Fresh thyme sprig -->
+  <path d="M320 300 Q400 280 490 305" fill="none" stroke="#155737" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="360" cy="285" rx="12" ry="6" transform="rotate(-30 360 285)" fill="#1B7A4E"/>
+  <ellipse cx="405" cy="296" rx="12" ry="6" transform="rotate(25 405 296)" fill="#1B7A4E"/>
+  <ellipse cx="445" cy="288" rx="12" ry="6" transform="rotate(-20 445 288)" fill="#249661"/>
+</svg>

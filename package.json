@@ -1,0 +1,39 @@
+{
+  "name": "paniermalin",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "PanierMalin — Smart Grocery Shopping & Budget Saving App for France with Halal Mode",
+  "scripts": {
+    "dev": "vite --port 5173",
+    "dev:iphone": "vite --host 0.0.0.0 --port 5173",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --port 4173",
+    "promos:weekly": "node scripts/weekly-catalog-sync.mjs FR",
+    "ios:sync": "npm run build && npx cap sync ios",
+    "ios:open": "npx cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/geolocation": "^9.0.1",
+    "@capacitor/haptics": "^9.0.0",
+    "@capacitor/status-bar": "^9.0.3",
+    "html5-qrcode": "^2.3.9",
+    "lucide-react": "^0.475.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "recharts": "^2.15.1",
+    "tesseract.js": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.7.2",
+    "@capacitor/ios": "^9.2.1",
+    "@tailwindcss/vite": "^4.0.9",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tailwindcss": "^4.0.9",
+    "typescript": "^5.7.3",
+    "vite": "^6.2.0"
+  }
+}
