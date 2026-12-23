@@ -5,6 +5,10 @@ on:
   push:
     branches: [ main, master ]
 
+concurrency:
+  group: ios-ipa-build
+  cancel-in-progress: true
+
 jobs:
   build-ipa:
     name: Build Unsigned iOS .ipa on macOS

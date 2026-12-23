@@ -1,0 +1,35 @@
+workflows:
+  ios-unsigned-ipa:
+    name: PanierMalin iPhone IPA (Unsigned)
+    max_build_duration: 30
+    instance_type: mac_mini_m2
+    environment:
+      node: 22
+      xcode: latest
+    scripts:
+      - name: Install npm dependencies
+        script: |
+          npm ci || npm install
+      - name: Build web bundle & sync Capacitor iOS
+        script: |
+          npm run build
+          npx cap sync ios
+      - name: Build unsigned iOS app & package PanierMalin.ipa
+        script: |
+          cd ios/App
+          xcodebuild \
+            -project App.xcodeproj \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            clean build
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/App.app Payload/
+          zip -r -q ../../PanierMalin.ipa Payload
+          ls -lh ../../PanierMalin.ipa
+    artifacts:
+      - PanierMalin.ipa
