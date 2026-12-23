@@ -1,33 +1,26 @@
-# How to Build & Install `PanierMalin.ipa` on Your iPhone (From Windows)
+# Building PanierMalin on Your MacBook with Xcode
 
-Because Apple's iOS compiler (`xcodebuild`) only runs on **macOS**, a Windows PC cannot compile `.ipa` binaries locally.
-Instead, this project includes an automated **GitHub Actions macOS workflow** that builds `PanierMalin.ipa` in the cloud for free.
+Your native iOS Xcode project (`ios/App/App.xcodeproj`) uses **Swift Package Manager (SPM)** — no CocoaPods needed!
 
----
+## 1. Clone & Open in Xcode (MacBook Terminal)
+```bash
+git clone https://github.com/LotfiZiani/PanierMalin.git
+cd PanierMalin
+npm install
+npm run ios:sync
+npx cap open ios
+```
+*(Or simply run `bash scripts/mac-open-xcode.sh` after cloning.)*
 
-## Step 1 — Push this folder to GitHub
-1. Create a new repository on [github.com](https://github.com/new) (e.g., `paniermalin`).
-2. Inside `C:\Users\Admin\Downloads\NeatEatfree version`, open PowerShell and run:
-   ```powershell
-   git init
-   git add .
-   git commit -m "PanierMalin iOS ready"
-   git branch -M main
-   git remote add origin https://github.com/<YOUR-USERNAME>/paniermalin.git
-   git push -u origin main
-   ```
+## 2. Sign & Run Directly on Your iPhone (2 clicks in Xcode)
+1. Plug your iPhone into your MacBook via USB (and tap **Trust** on your iPhone).
+2. In Xcode, click **`App`** in the left sidebar → **`Signing & Capabilities`** tab.
+3. Check **Automatically manage signing** and pick your **Team** (even a free personal Apple ID works!).
+   - If Xcode says the bundle identifier `fr.paniermalin.app` is taken, change **Bundle Identifier** to something unique like `fr.lotfiziani.paniermalin`.
+4. Select your iPhone in the top device picker and click the **Play (▶)** button!
+5. First time on your iPhone: **Réglages → Général → VPN et gestion de l’appareil** → trust your Apple ID, then open **PanierMalin**.
 
-## Step 2 — Download `PanierMalin.ipa`
-1. Open your GitHub repository → click the **Actions** tab.
-2. Open the **`Build iPhone IPA (PanierMalin)`** run (it starts automatically on push, or click **Run workflow**).
-3. Wait ~3–4 minutes for macOS Xcode to finish building.
-4. Scroll to **Artifacts** at the bottom of the run and download **`PanierMalin-iOS-IPA`** → unzip to get **`PanierMalin.ipa`**.
-
-## Step 3 — Install `PanierMalin.ipa` on Your iPhone from Windows (Free, No Apple Developer Account Needed)
-1. Download **Sideloadly** (`sideloadly.io`) or **AltStore** (`altstore.io`) on your Windows PC.
-2. Connect your iPhone via USB cable (and tap **Trust** on your iPhone).
-3. Drag and drop **`PanierMalin.ipa`** into Sideloadly, enter your Apple ID, and click **Start**.
-4. On your iPhone, go to **Réglages → Général → VPN et gestion de l’appareil** → trust your developer profile.
-5. Open **PanierMalin** directly from your iPhone Home Screen — with native camera barcode scanning, GPS, and haptic feedback!
-
-*(Note: For public App Store or TestFlight distribution without the 7-day free sideload refresh, open `ios/App/App.xcodeproj` in Xcode on a Mac with a paid Apple Developer account and click **Product → Archive**.)*
+## 3. Export a `.ipa` File in Xcode (Optional)
+1. Select **Any iOS Device (arm64)** in Xcode's top device picker.
+2. Menu bar: **Product → Archive**.
+3. When the Organizer window opens, click **Distribute App** → **Debugging / Release Testing** (or **App Store Connect / TestFlight**) → **Export** to save `PanierMalin.ipa`.

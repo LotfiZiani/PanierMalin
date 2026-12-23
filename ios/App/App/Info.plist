@@ -64,6 +64,8 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 	<key>NSCameraUsageDescription</key>
 	<string>PanierMalin utilise votre caméra pour scanner les codes-barres des produits en magasin et comparer les prix.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
